@@ -1,7 +1,5 @@
 
-// ======================================
 // CRISISWATCH - SHARED JAVASCRIPT
-// ======================================
 
 // Highlight the current navigation page
 document.addEventListener('DOMContentLoaded', function () {
@@ -26,9 +24,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 });
 
-// ======================================
 // REUSABLE FETCH API FUNCTION
-// ======================================
 
 async function fetchJSON(url, options = {}) {
 

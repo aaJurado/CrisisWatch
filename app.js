@@ -7,9 +7,7 @@ require('dotenv').config();
 const app = express();
 const port = process.env.PORT || 3000;
 
-// ======================================
 // SUPABASE CONNECTION
-// ======================================
 
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_SECRET_KEY;
@@ -23,9 +21,7 @@ const supabase = supabaseUrl && supabaseKey
     })
     : null;
 
-// ======================================
 // SUPPORTED CITIES
-// ======================================
 
 const allowedCities = {
     "Washington DC": [38.9072, -77.0369],
@@ -39,9 +35,7 @@ const allowedCities = {
     "Chicago": [41.8781, -87.6298]
 };
 
-// ======================================
 // MIDDLEWARE AND SECURITY
-// ======================================
 
 app.disable('x-powered-by');
 
@@ -70,9 +64,7 @@ app.use(express.json({ limit: '10kb' }));
 
 app.use(express.static(path.join(__dirname, 'public')));
 
-// ======================================
 // HOMEPAGE
-// ======================================
 
 app.get('/', (req, res) => {
 
@@ -82,9 +74,7 @@ app.get('/', (req, res) => {
 
 });
 
-// ======================================
 // SERVER HEALTH
-// ======================================
 
 app.get('/api/health', (req, res) => {
 
@@ -95,9 +85,7 @@ app.get('/api/health', (req, res) => {
 
 });
 
-// ======================================
 // USGS EARTHQUAKE API
-// ======================================
 
 app.get('/api/earthquakes', async (req, res) => {
 
@@ -130,9 +118,7 @@ app.get('/api/earthquakes', async (req, res) => {
 
 });
 
-// ======================================
 // NATIONAL WEATHER SERVICE API
-// ======================================
 
 app.get('/api/weather-alerts', async (req, res) => {
 
@@ -169,9 +155,7 @@ app.get('/api/weather-alerts', async (req, res) => {
 
 });
 
-// ======================================
 // NASA EONET API
-// ======================================
 
 app.get('/api/natural-events', async (req, res) => {
 
@@ -204,9 +188,7 @@ app.get('/api/natural-events', async (req, res) => {
 
 });
 
-// ======================================
 // GET - RETRIEVE SAVED LOCATIONS
-// ======================================
 
 app.get('/api/saved-locations', async (req, res) => {
 
@@ -244,9 +226,7 @@ app.get('/api/saved-locations', async (req, res) => {
 
 });
 
-// ======================================
 // POST - SAVE A LOCATION
-// ======================================
 
 app.post('/api/saved-locations', async (req, res) => {
 
@@ -350,9 +330,7 @@ app.post('/api/saved-locations', async (req, res) => {
 
 });
 
-// ======================================
 // UNKNOWN API ROUTES
-// ======================================
 
 app.use('/api', (req, res) => {
 
@@ -362,9 +340,8 @@ app.use('/api', (req, res) => {
 
 });
 
-// ======================================
+
 // ERROR HANDLING
-// ======================================
 
 app.use((error, req, res, next) => {
 

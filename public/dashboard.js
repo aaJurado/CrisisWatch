@@ -1,7 +1,5 @@
 
-// ==========================================
 // CRISISWATCH - DASHBOARD JAVASCRIPT
-// ==========================================
 
 const apiRequest = window.CrisisWatch.fetchJSON;
 
@@ -16,9 +14,7 @@ let disasterChart;
 
 let visibleEvents = 25;
 
-// ==========================================
 // CITY COORDINATES
-// ==========================================
 
 const cities = {
     "Washington DC": [38.9072, -77.0369],
@@ -42,9 +38,7 @@ function element(id) {
     return document.getElementById(id);
 }
 
-// ==========================================
 // INITIALIZE DASHBOARD
-// ==========================================
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -71,9 +65,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
-// ==========================================
 // LEAFLET INTERACTIVE MAP
-// ==========================================
 
 function initializeMap() {
 
@@ -101,9 +93,7 @@ function initializeMap() {
 
 }
 
-// ==========================================
 // CHART.JS STATISTICS
-// ==========================================
 
 function initializeChart() {
 
@@ -180,9 +170,7 @@ function updateChart(earthquakes, weather, nature) {
 
 }
 
-// ==========================================
 // FETCH DISASTER DATA FROM BACKEND
-// ==========================================
 
 async function loadDisasterData() {
 
@@ -323,9 +311,7 @@ async function loadDisasterData() {
 
 }
 
-// ==========================================
 // FORMAT USGS EARTHQUAKES
-// ==========================================
 
 function formatEarthquake(feature) {
 
@@ -368,9 +354,7 @@ function formatEarthquake(feature) {
 
 }
 
-// ==========================================
 // FORMAT WEATHER ALERTS
-// ==========================================
 
 function formatWeather(feature) {
 
@@ -408,9 +392,7 @@ function formatWeather(feature) {
 
 }
 
-// ==========================================
 // FORMAT NASA NATURAL EVENTS
-// ==========================================
 
 function formatNaturalEvent(event) {
 
@@ -472,9 +454,7 @@ function formatNaturalEvent(event) {
 
 }
 
-// ==========================================
 // SEARCH AND FILTER EVENTS
-// ==========================================
 
 function applyFilters() {
 
@@ -536,9 +516,7 @@ function resetFilters() {
 
 }
 
-// ==========================================
 // MAP EVENT MARKERS
-// ==========================================
 
 function createEventMapLayer(event) {
 
@@ -631,9 +609,7 @@ function renderMap() {
 
 }
 
-// ==========================================
 // DISPLAY DISASTER EVENT LIST
-// ==========================================
 
 function renderEventList() {
 
@@ -745,9 +721,7 @@ function formatDate(value) {
 
 }
 
-// ==========================================
 // SUPABASE GET - RETRIEVE SAVED LOCATIONS
-// ==========================================
 
 async function loadSavedLocations() {
 
@@ -785,9 +759,7 @@ async function loadSavedLocations() {
 
 }
 
-// ==========================================
 // DISPLAY SAVED LOCATIONS
-// ==========================================
 
 function renderSavedLocations() {
 
@@ -886,9 +858,7 @@ function renderSavedLocations() {
 
 }
 
-// ==========================================
 // SUPABASE POST - SAVE NEW LOCATION
-// ==========================================
 
 async function saveLocation(event) {
 
