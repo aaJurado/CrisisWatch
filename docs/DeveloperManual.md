@@ -407,10 +407,16 @@ local development and deployment.
 | Production interactive map | Passed |
 | Production database functionality | Passed, developer confirmed |
 
-Google Chrome was used during development and production testing.
+CrisisWatch was successfully tested using Google Chrome
+and Microsoft Edge.
 
-Additional browser compatibility and comprehensive
-automated testing have not yet been completed.
+The navigation, dashboard, interactive map, statistical
+charts, search functionality, and database integration
+worked correctly in both browsers.
+
+Additional testing on Firefox, Safari, iOS, and Android
+has not been completed. Automated testing has not been
+implemented.
 
 ## 14. Deployment
 
