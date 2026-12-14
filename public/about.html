@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About | CrisisWatch</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <script defer src="/script.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="header">
+        <div class="nav wrap">
+
+            <a class="brand" href="/">
+                <span class="brand-mark">▲</span>
+                CrisisWatch
+            </a>
+
+            <nav aria-label="Main navigation">
+                <a href="/">Home</a>
+                <a href="/dashboard.html">Dashboard</a>
+                <a href="/about.html" aria-current="page">About</a>
+                <a href="/help.html">Help</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Page Introduction -->
+        <section class="page-heading">
+
+            <p class="eyebrow">ABOUT THE PROJECT</p>
+
+            <h1>About CrisisWatch</h1>
+
+            <p class="lead">
+                Disaster Intelligence &amp; Emergency Resource Dashboard
+            </p>
+
+        </section>
+
+        <!-- Project Overview -->
+        <section class="panel section">
+
+            <h2>Project Overview</h2>
+
+            <p>
+                CrisisWatch is a web application independently
+                developed as a final project for INST 377.
+                The application brings together natural disaster
+                information from multiple public data sources
+                into one accessible and interactive platform.
+            </p>
+
+            <p>
+                Users can explore recent earthquakes, active weather
+                alerts, wildfires, severe storms, and other natural
+                events through an interactive map and visual charts.
+            </p>
+
+            <p>
+                The purpose of CrisisWatch is to make disaster
+                information easier to access, understand, and explore
+                without requiring users to visit multiple websites.
+            </p>
+
+        </section>
+
+        <!-- Project Goals -->
+        <section class="section">
+
+            <h2>Project Goals</h2>
+
+            <div class="three">
+
+                <article class="panel">
+
+                    <h3>Accessibility</h3>
+
+                    <p>
+                        Provide a simple and accessible interface
+                        that allows users to explore disaster
+                        information in one location.
+                    </p>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>Awareness</h3>
+
+                    <p>
+                        Help users understand natural events and
+                        severe weather conditions using information
+                        from established government data providers.
+                    </p>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>Visualization</h3>
+
+                    <p>
+                        Present complex geographic and statistical
+                        information through interactive maps,
+                        charts, and search filters.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Data Sources -->
+        <section class="section">
+
+            <h2>Data Sources</h2>
+
+            <div class="three">
+
+                <article class="panel">
+
+                    <h3>
+                        <span class="dot quake"></span>
+                        USGS
+                    </h3>
+
+                    <p>
+                        The United States Geological Survey provides
+                        earthquake observations, including
+                        magnitudes, locations, depths, and timestamps.
+                    </p>
+
+                    <a href="https://earthquake.usgs.gov/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Visit USGS
+                    </a>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>
+                        <span class="dot weather"></span>
+                        National Weather Service
+                    </h3>
+
+                    <p>
+                        The National Weather Service provides
+                        active weather warnings, watches, and
+                        advisories throughout the United States.
+                    </p>
+
+                    <a href="https://www.weather.gov/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Visit National Weather Service
+                    </a>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>
+                        <span class="dot nature"></span>
+                        NASA EONET
+                    </h3>
+
+                    <p>
+                        NASA's Earth Observatory Natural Event
+                        Tracker provides information about
+                        wildfires, volcanoes, severe storms,
+                        and other natural events.
+                    </p>
+
+                    <a href="https://eonet.gsfc.nasa.gov/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Visit NASA EONET
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Technologies -->
+        <section class="panel section">
+
+            <h2>Technologies Used</h2>
+
+            <p>
+                CrisisWatch uses a full-stack web application
+                architecture that separates the user interface,
+                backend server, and database.
+            </p>
+
+            <ul>
+
+                <li>
+                    <strong>HTML:</strong>
+                    Structures the website pages and content.
+                </li>
+
+                <li>
+                    <strong>CSS:</strong>
+                    Provides responsive design and consistent styling.
+                </li>
+
+                <li>
+                    <strong>JavaScript:</strong>
+                    Handles user interactions and dynamic content.
+                </li>
+
+                <li>
+                    <strong>Node.js:</strong>
+                    Runs the server-side application.
+                </li>
+
+                <li>
+                    <strong>Express.js:</strong>
+                    Provides backend functionality and REST API routes.
+                </li>
+
+                <li>
+                    <strong>Supabase:</strong>
+                    Stores and retrieves saved locations using
+                    a PostgreSQL database.
+                </li>
+
+                <li>
+                    <strong>Fetch API:</strong>
+                    Allows the frontend to communicate with
+                    the backend server.
+                </li>
+
+                <li>
+                    <strong>Leaflet.js:</strong>
+                    Provides interactive geographic maps.
+                </li>
+
+                <li>
+                    <strong>Chart.js:</strong>
+                    Displays disaster statistics through visual charts.
+                </li>
+
+                <li>
+                    <strong>GitHub:</strong>
+                    Provides source code hosting and version control.
+                </li>
+
+                <li>
+                    <strong>Vercel:</strong>
+                    Provides the planned public hosting platform.
+                </li>
+
+            </ul>
+
+        </section>
+
+        <!-- Design Decisions -->
+        <section class="panel section">
+
+            <h2>Design Decisions</h2>
+
+            <p>
+                CrisisWatch uses a consistent navigation bar,
+                responsive layouts, and a simple color scheme
+                to make the application easy to navigate.
+            </p>
+
+            <p>
+                Different colors are used to distinguish between
+                earthquakes, weather alerts, and natural events.
+                Interactive maps and charts help users understand
+                information that may otherwise be difficult to interpret.
+            </p>
+
+            <p>
+                The frontend communicates with the Node.js backend
+                through Fetch API requests. This architecture keeps
+                sensitive database credentials on the server and
+                separates data processing from the user interface.
+            </p>
+
+        </section>
+
+        <!-- Individual Developer -->
+        <section class="panel section">
+
+            <h2>About the Developer</h2>
+
+            <p>
+                CrisisWatch is an individual final project
+                developed for INST 377.
+            </p>
+
+            <p>
+                I am responsible for the planning, website design,
+                frontend development, backend development,
+                database integration, API testing, documentation,
+                and deployment of the application.
+            </p>
+
+            <p>
+                Through this project, I aim to demonstrate my
+                understanding of full-stack web development,
+                external API integration, database management,
+                and responsive website design.
+            </p>
+
+            <p>
+                <strong>Developer:</strong> Axel Jurado
+            </p>
+
+            <p>
+                <strong>Course:</strong> INST 377
+            </p>
+
+        </section>
+
+        <!-- Disclaimer -->
+        <section class="notice">
+
+            <h3>Important Disclaimer</h3>
+
+            <p>
+                CrisisWatch is an educational project and is not
+                an official emergency response or warning service.
+                Information may be delayed, incomplete, or unavailable.
+                Users should always follow instructions from official
+                emergency services and local authorities.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="wrap footer">
+
+        <strong>CrisisWatch</strong>
+        | INST 377 Educational Project
+
+        <span>
+            Not an emergency warning service.
+            Follow official local authorities.
+        </span>
+
+    </footer>
+
+</body>
+</html>

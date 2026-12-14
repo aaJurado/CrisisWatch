@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | CrisisWatch</title>
+
+    <!-- Leaflet CSS Library -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/style.css">
+
+    <!-- Leaflet JavaScript Library -->
+    <script defer
+            src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+    <!-- Chart.js Library -->
+    <script defer
+            src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js">
+    </script>
+
+    <!-- Custom JavaScript -->
+    <script defer src="/script.js"></script>
+    <script defer src="/dashboard.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="header">
+        <div class="nav wrap">
+
+            <a class="brand" href="/">
+                <span class="brand-mark">▲</span>
+                CrisisWatch
+            </a>
+
+            <nav aria-label="Main navigation">
+                <a href="/">Home</a>
+                <a href="/dashboard.html" aria-current="page">
+                    Dashboard
+                </a>
+                <a href="/about.html">About</a>
+                <a href="/help.html">Help</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Dashboard Introduction -->
+        <section class="page-heading">
+
+            <p class="eyebrow">DISASTER MONITORING</p>
+
+            <h1>Disaster Intelligence Dashboard</h1>
+
+            <p class="lead">
+                Explore recent earthquakes, active weather alerts,
+                wildfires, and other natural events using data
+                from established government sources.
+            </p>
+
+            <button id="refresh-btn" type="button">
+                Refresh Data
+            </button>
+
+            <p id="last-updated"
+               class="status"
+               role="status">
+                Waiting for data...
+            </p>
+
+        </section>
+
+        <!-- Emergency Disclaimer -->
+        <section class="notice">
+
+            <strong>Important:</strong>
+
+            CrisisWatch is an educational application.
+            Always verify information with official emergency
+            services and local authorities.
+
+        </section>
+
+        <!-- Statistics Cards -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+
+                <h3>
+                    <span class="dot quake"></span>
+                    Earthquakes
+                </h3>
+
+                <span class="stat-number" id="earthquake-count">
+                    --
+                </span>
+
+                <p class="status">
+                    Past 24 hours | USGS
+                </p>
+
+            </article>
+
+            <article class="stat-card">
+
+                <h3>
+                    <span class="dot weather"></span>
+                    Weather Alerts
+                </h3>
+
+                <span class="stat-number" id="weather-count">
+                    --
+                </span>
+
+                <p class="status">
+                    Active U.S. alerts | NWS
+                </p>
+
+            </article>
+
+            <article class="stat-card">
+
+                <h3>
+                    <span class="dot nature"></span>
+                    Natural Events
+                </h3>
+
+                <span class="stat-number" id="nature-count">
+                    --
+                </span>
+
+                <p class="status">
+                    Open natural events | NASA EONET
+                </p>
+
+            </article>
+
+        </section>
+
+        <!-- Search and Filters -->
+        <section class="panel section">
+
+            <h2>Search and Filter Events</h2>
+
+            <p>
+                Search by event name, location, or category
+                within the available disaster records.
+            </p>
+
+            <div class="filters">
+
+                <label for="search-input">
+                    Search:
+                </label>
+
+                <input type="search"
+                       id="search-input"
+                       placeholder="Search loaded events...">
+
+                <label for="category-filter">
+                    Event Type:
+                </label>
+
+                <select id="category-filter">
+
+                    <option value="all">
+                        All Events
+                    </option>
+
+                    <option value="earthquake">
+                        Earthquakes
+                    </option>
+
+                    <option value="weather">
+                        Weather Alerts
+                    </option>
+
+                    <option value="wildfire">
+                        Wildfires
+                    </option>
+
+                    <option value="nature">
+                        All Natural Events
+                    </option>
+
+                </select>
+
+                <button id="reset-btn" type="button">
+                    Reset Filters
+                </button>
+
+            </div>
+
+            <p id="filter-status"
+               class="status"
+               role="status">
+                Waiting for event data...
+            </p>
+
+        </section>
+
+        <!-- Map and Chart -->
+        <section class="dashboard-grid">
+
+            <!-- Leaflet Interactive Map -->
+            <article class="panel">
+
+                <h2>Interactive Disaster Map</h2>
+
+                <p>
+                    Zoom in, explore locations, and select
+                    map markers to view event information.
+                </p>
+
+                <div id="map"
+                     aria-label="Interactive natural disaster map">
+                </div>
+
+                <div class="filters">
+
+                    <span>
+                        <span class="dot quake"></span>
+                        Earthquakes
+                    </span>
+
+                    <span>
+                        <span class="dot weather"></span>
+                        Weather Alerts
+                    </span>
+
+                    <span>
+                        <span class="dot nature"></span>
+                        Natural Events
+                    </span>
+
+                </div>
+
+                <p class="status">
+                    Events without usable geographic coordinates
+                    may appear in the event list but not on the map.
+                </p>
+
+            </article>
+
+            <!-- Chart.js Statistics -->
+            <article class="panel">
+
+                <h2>Disaster Statistics</h2>
+
+                <p>
+                    Compare the number of records retrieved
+                    from each data source.
+                </p>
+
+                <div class="chart-container">
+
+                    <canvas id="disaster-chart"
+                            role="img"
+                            aria-label="Disaster record counts by source">
+                        Disaster statistics are also available
+                        in the summary cards.
+                    </canvas>
+
+                </div>
+
+                <p class="status">
+                    Data sources have different reporting periods
+                    and geographic coverage. Counts may overlap
+                    and do not measure relative danger.
+                </p>
+
+            </article>
+
+        </section>
+
+        <!-- Saved Locations -->
+        <section class="panel section">
+
+            <p class="eyebrow">SUPABASE DATABASE</p>
+
+            <h2>Saved Locations</h2>
+
+            <p>
+                Save a city to the database and select
+                saved locations to explore them on the map.
+            </p>
+
+            <form id="save-location-form">
+
+                <div class="filters">
+
+                    <label for="city-select">
+                        Select a city:
+                    </label>
+
+                    <select id="city-select" required>
+
+                        <option value="">
+                            Choose a city
+                        </option>
+
+                        <option value="Washington DC">
+                            Washington DC
+                        </option>
+
+                        <option value="Baltimore">
+                            Baltimore, Maryland
+                        </option>
+
+                        <option value="New York">
+                            New York
+                        </option>
+
+                        <option value="Los Angeles">
+                            Los Angeles
+                        </option>
+
+                        <option value="Miami">
+                            Miami
+                        </option>
+
+                        <option value="Houston">
+                            Houston
+                        </option>
+
+                        <option value="Seattle">
+                            Seattle
+                        </option>
+
+                        <option value="San Francisco">
+                            San Francisco
+                        </option>
+
+                        <option value="Chicago">
+                            Chicago
+                        </option>
+
+                    </select>
+
+                    <button id="save-location-btn"
+                            type="submit">
+
+                        Save Location
+
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p id="save-status"
+               class="status"
+               role="status">
+            </p>
+
+            <h3>Previously Saved Locations</h3>
+
+            <ul id="saved-locations"
+                class="saved-list">
+
+                <li>Loading saved locations...</li>
+
+            </ul>
+
+            <p class="status">
+                Saved locations are shared between visitors.
+                Do not save private addresses or personal information.
+            </p>
+
+        </section>
+
+        <!-- Disaster Event List -->
+        <section class="panel section">
+
+            <h2>Disaster Event List</h2>
+
+            <p>
+                Browse information retrieved from USGS,
+                the National Weather Service, and NASA EONET.
+            </p>
+
+            <p id="events-status"
+               class="status"
+               role="status">
+                Loading disaster events...
+            </p>
+
+            <ul id="event-list" class="event-list">
+
+                <li>Waiting for API responses...</li>
+
+            </ul>
+
+            <button id="load-more-btn"
+                    type="button"
+                    hidden>
+
+                Load More Events
+
+            </button>
+
+        </section>
+
+        <!-- Data Sources -->
+        <section class="panel section">
+
+            <h2>Official Data Sources</h2>
+
+            <p>
+                Visit the original providers for additional
+                information and official updates.
+            </p>
+
+            <div class="links">
+
+                <a href="https://earthquake.usgs.gov/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    USGS Earthquake Information
+
+                </a>
+
+                <a href="https://www.weather.gov/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    National Weather Service
+
+                </a>
+
+                <a href="https://eonet.gsfc.nasa.gov/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    NASA EONET
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="wrap footer">
+
+        <strong>CrisisWatch</strong>
+        | INST 377 Educational Project
+
+        <span>
+            Developed by Axel Jurado.
+        </span>
+
+        <span>
+            Not an emergency warning service.
+            Follow official local authorities.
+        </span>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+
+{
+  "name": "crisiswatch",
+  "version": "1.0.0",
+  "description": "Disaster Intelligence and Emergency Resource Dashboard",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js"
+  },
+  "keywords": [
+    "disasters",
+    "earthquakes",
+    "weather",
+    "wildfires"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}

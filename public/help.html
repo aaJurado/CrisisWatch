@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Help | CrisisWatch</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <script defer src="/script.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="header">
+        <div class="nav wrap">
+
+            <a class="brand" href="/">
+                <span class="brand-mark">▲</span>
+                CrisisWatch
+            </a>
+
+            <nav aria-label="Main navigation">
+                <a href="/">Home</a>
+                <a href="/dashboard.html">Dashboard</a>
+                <a href="/about.html">About</a>
+                <a href="/help.html" aria-current="page">Help</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Page Introduction -->
+        <section class="page-heading">
+
+            <p class="eyebrow">HELP AND RESOURCES</p>
+
+            <h1>How Can We Help?</h1>
+
+            <p class="lead">
+                Learn how to navigate CrisisWatch, understand
+                disaster information, and access official
+                emergency resources.
+            </p>
+
+        </section>
+
+        <!-- Emergency Notice -->
+        <section class="notice">
+
+            <h3>Emergency Notice</h3>
+
+            <p>
+                If you are experiencing a life-threatening emergency
+                in the United States, call 911.
+            </p>
+
+            <p>
+                CrisisWatch is an educational application.
+                It should not replace official emergency alerts
+                or instructions from local authorities.
+            </p>
+
+        </section>
+
+        <!-- User Instructions -->
+        <section class="panel section">
+
+            <h2>How to Use CrisisWatch</h2>
+
+            <ol>
+
+                <li>
+                    Open the Dashboard page using the
+                    navigation bar.
+                </li>
+
+                <li>
+                    View recent earthquake observations,
+                    active weather alerts, and natural events.
+                </li>
+
+                <li>
+                    Use the interactive map to explore available
+                    geographic locations.
+                </li>
+
+                <li>
+                    Use the search and filter options to find
+                    relevant events within the loaded data.
+                </li>
+
+                <li>
+                    View the statistics chart to compare
+                    the number of records from each data source.
+                </li>
+
+                <li>
+                    Save a city location for quick access
+                    during future visits.
+                </li>
+
+            </ol>
+
+            <a class="button primary" href="/dashboard.html">
+                Open Dashboard
+            </a>
+
+        </section>
+
+        <!-- Map Legend -->
+        <section class="section">
+
+            <h2>Understanding the Dashboard</h2>
+
+            <div class="three">
+
+                <article class="panel">
+
+                    <h3>
+                        <span class="dot quake"></span>
+                        Earthquakes
+                    </h3>
+
+                    <p>
+                        Red represents earthquake observations
+                        retrieved from the United States
+                        Geological Survey.
+                    </p>
+
+                    <p>
+                        Earthquake information may include
+                        magnitude, location, depth, and time.
+                    </p>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>
+                        <span class="dot weather"></span>
+                        Weather Alerts
+                    </h3>
+
+                    <p>
+                        Blue represents weather alerts retrieved
+                        from the National Weather Service.
+                    </p>
+
+                    <p>
+                        Some weather alerts may not contain
+                        geographic coordinates and therefore
+                        may only appear in the event list.
+                    </p>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>
+                        <span class="dot nature"></span>
+                        Natural Events
+                    </h3>
+
+                    <p>
+                        Orange represents natural events
+                        retrieved from NASA EONET.
+                    </p>
+
+                    <p>
+                        These events may include wildfires,
+                        severe storms, volcanoes, and other
+                        natural phenomena.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Frequently Asked Questions -->
+        <section class="panel section">
+
+            <h2>Frequently Asked Questions</h2>
+
+            <details>
+
+                <summary>
+                    Where does CrisisWatch get its information?
+                </summary>
+
+                <p>
+                    CrisisWatch retrieves information from
+                    USGS, the National Weather Service,
+                    and NASA EONET through its Node.js backend.
+                </p>
+
+            </details>
+
+            <hr>
+
+            <details>
+
+                <summary>
+                    Is the information updated automatically?
+                </summary>
+
+                <p>
+                    The dashboard retrieves available information
+                    when it loads. Refresh the dashboard to request
+                    updated information. Data availability depends
+                    on the external providers.
+                </p>
+
+            </details>
+
+            <hr>
+
+            <details>
+
+                <summary>
+                    How do I save a location?
+                </summary>
+
+                <p>
+                    Open the Dashboard page and use the saved
+                    locations section. Locations are stored
+                    in a Supabase database.
+                </p>
+
+                <p>
+                    Saved locations are shared between visitors.
+                    Do not enter private addresses or personal
+                    information.
+                </p>
+
+            </details>
+
+            <hr>
+
+            <details>
+
+                <summary>
+                    Why are some events missing from the map?
+                </summary>
+
+                <p>
+                    Some external API records do not include
+                    usable geographic coordinates. Other records
+                    may be delayed or unavailable because of
+                    external service interruptions.
+                </p>
+
+            </details>
+
+            <hr>
+
+            <details>
+
+                <summary>
+                    Do the statistics represent all disasters?
+                </summary>
+
+                <p>
+                    No. The statistics represent records returned
+                    by the selected data providers. The providers
+                    have different geographic coverage and reporting
+                    periods, and some events may overlap.
+                </p>
+
+            </details>
+
+            <hr>
+
+            <details>
+
+                <summary>
+                    Does CrisisWatch predict natural disasters?
+                </summary>
+
+                <p>
+                    No. CrisisWatch displays available observations,
+                    alerts, and natural event reports. It does not
+                    independently predict disasters.
+                </p>
+
+            </details>
+
+            <hr>
+
+            <details>
+
+                <summary>
+                    Can I use CrisisWatch on my phone?
+                </summary>
+
+                <p>
+                    CrisisWatch uses responsive CSS to support
+                    desktop, tablet, and mobile screen sizes.
+                    A modern web browser is recommended.
+                </p>
+
+            </details>
+
+        </section>
+
+        <!-- Official Emergency Resources -->
+        <section class="section">
+
+            <h2>Official Emergency Resources</h2>
+
+            <div class="three">
+
+                <article class="panel">
+
+                    <h3>FEMA</h3>
+
+                    <p>
+                        Find federal disaster assistance,
+                        recovery information, and emergency
+                        management resources.
+                    </p>
+
+                    <a class="button secondary"
+                       href="https://www.fema.gov/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Visit FEMA
+
+                    </a>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>Ready.gov</h3>
+
+                    <p>
+                        Learn how to prepare for emergencies,
+                        create emergency plans, and build
+                        emergency supply kits.
+                    </p>
+
+                    <a class="button secondary"
+                       href="https://www.ready.gov/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Visit Ready.gov
+
+                    </a>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>National Weather Service</h3>
+
+                    <p>
+                        Access official weather forecasts,
+                        warnings, watches, and advisories.
+                    </p>
+
+                    <a class="button secondary"
+                       href="https://www.weather.gov/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Visit NWS
+
+                    </a>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>USGS</h3>
+
+                    <p>
+                        Explore official earthquake observations
+                        and earthquake safety information.
+                    </p>
+
+                    <a class="button secondary"
+                       href="https://earthquake.usgs.gov/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Visit USGS
+
+                    </a>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>American Red Cross</h3>
+
+                    <p>
+                        Find disaster preparedness information,
+                        emergency assistance, and recovery resources.
+                    </p>
+
+                    <a class="button secondary"
+                       href="https://www.redcross.org/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Visit Red Cross
+
+                    </a>
+
+                </article>
+
+                <article class="panel">
+
+                    <h3>NASA EONET</h3>
+
+                    <p>
+                        Explore natural events observed
+                        around the world.
+                    </p>
+
+                    <a class="button secondary"
+                       href="https://eonet.gsfc.nasa.gov/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Visit NASA EONET
+
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Troubleshooting -->
+        <section class="panel section">
+
+            <h2>Troubleshooting</h2>
+
+            <p>
+                If the dashboard is not displaying information,
+                try the following steps:
+            </p>
+
+            <ul>
+
+                <li>Refresh the webpage.</li>
+
+                <li>Check your internet connection.</li>
+
+                <li>Use an updated web browser.</li>
+
+                <li>Try again if an external data service is unavailable.</li>
+
+            </ul>
+
+            <p>
+                If information remains unavailable, use the
+                official emergency resources listed above.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="wrap footer">
+
+        <strong>CrisisWatch</strong>
+        | INST 377 Educational Project
+
+        <span>
+            Not an emergency warning service.
+            Follow official local authorities.
+        </span>
+
+    </footer>
+
+</body>
+</html>
